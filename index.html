@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+<div class="quiz-box">
+
+<div id="quizArea">
+<h2 style="text-decoration: underline;">Quiz App</h2>
+
+<h4 id="qNumber"></h4>
+
+<div id="question"></div>
+
+<div class="options">
+<button class="option" onclick="selectOption(0)"></button>
+<button class="option" onclick="selectOption(1)"></button>
+<button class="option" onclick="selectOption(2)"></button>
+<button class="option" onclick="selectOption(3)"></button>
+</div>
+
+<button id="nextBtn" onclick="nextQuestion()">Next</button>
+</div>
+
+<div id="resultArea" style="display:none;">
+<h2 id="finalScore"></h2>
+<button onclick="restartQuiz()">Restart Quiz</button>
+</div>
+
+</div>
+<script src="app.js"></script>
+
+</body>
+</html>

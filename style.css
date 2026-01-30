@@ -1,0 +1,45 @@
+body {
+font-family: Arial;
+background-color: #f2f2f2;
+}
+
+.quiz-box {
+width: 400px;
+background: white;
+padding: 20px;
+margin: 80px auto;
+border-radius: 5px;
+box-shadow: 0px 0px 5px gray;
+}
+
+h2 {
+text-align: center;
+}
+
+#question {
+margin: 20px 0;
+font-weight: bold;
+}
+
+.option {
+display: block;
+width: 100%;
+margin: 8px 0;
+padding: 8px;
+border: 1px solid gray;
+background: #fafafa;
+cursor: pointer;
+}
+
+.option:hover {
+background: #e6e6e6;
+}
+
+.selected {
+background: lightgreen;
+}
+
+#nextBtn {
+margin-top: 15px;
+padding: 8px 15px;
+}
