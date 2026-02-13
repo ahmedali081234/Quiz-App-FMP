@@ -10,7 +10,67 @@
     
 <div class="quiz-box">
 
-<div id="quizArea">
+<div id="signupArea" style="display: block;">
+    <h1 class="signup-title">Quiz App</h1>
+    <p class="signup-subtitle">Join us and test your knowledge!</p>
+    
+    <form id="signupForm" class="auth-form">
+        <div class="form-group">
+            <label for="signupName">Full Name</label>
+            <input type="text" id="signupName" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="signupEmail">Email</label>
+            <input type="email" id="signupEmail" placeholder="Enter your email" required>
+        </div>
+
+        <div class="form-group">
+            <label for="signupPassword">Password</label>
+            <input type="password" id="signupPassword" placeholder="Enter password (6+ characters)" required>
+        </div>
+
+        <button type="button" onclick="handleSignup()" class="auth-btn">Sign Up</button>
+
+        <div class="toggle-auth">
+            Already have an account? <a href="#" onclick="event.preventDefault(); toggleAuth()">Log In</a>
+        </div>
+    </form>
+
+    <form id="loginForm" class="auth-form" style="display: none;">
+        <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" placeholder="Enter your email" required>
+        </div>
+
+        <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter your password" required>
+        </div>
+
+        <button type="button" onclick="handleLogin()" class="auth-btn">Log In</button>
+
+        <div class="toggle-auth">
+            Don't have an account? <a href="#" onclick="event.preventDefault(); toggleAuth()">Sign Up</a>
+        </div>
+    </form>
+
+    <div id="authError" class="auth-error"></div>
+</div>
+
+<div id="startArea" style="display: none; text-align: center;">
+    <h1>Welcome to Quiz App</h1>
+    <p>Test your knowledge and challenge yourself!</p>
+    <button id="startBtn" onclick="startQuiz()" class="start-btn">Start Quiz</button>
+    <button onclick="logout()" class="logout-btn">Logout</button>
+</div>
+
+<div id="loading" style="display: none; text-align: center; padding: 20px;">
+    <div class="spinner"></div>
+    <p>Loading Quiz...</p>
+</div>
+
+<div id="quizArea" style="display: none;">
 <h2 style="text-decoration: underline;">Quiz App</h2>
 
 <h4 id="qNumber"></h4>
@@ -29,11 +89,16 @@
 
 <div id="resultArea" style="display:none;">
 <h2 id="finalScore"></h2>
+<button onclick="saveScore()">Save Score</button>
 <button onclick="restartQuiz()">Restart Quiz</button>
+<button onclick="logout()" class="logout-btn">Logout</button>
 </div>
 
 </div>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 <script src="app.js"></script>
-
 </body>
 </html>
